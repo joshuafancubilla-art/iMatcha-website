@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="iMatcha — little moments, matcha-made." />
+  <title>iMatcha | Matcha made lovely</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+/* iMatcha — inspired by the supplied TellMe layout, sketch, and Kamakura palette */
+:root {
+  --cream: #f7efcf;
+  --cream-light: #fffaf0;
+  --forest: #123f43;
+  --forest-soft: #315e58;
+  --pink: #e9b9b8;
+  --pink-strong: #e99da6;
+  --matcha: #b9d889;
+  --sage: #dce8bd;
+  --yellow: #f2d878;
+  --ink: #193f40;
+  --line: rgba(25, 63, 64, .25);
+  --radius: 24px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: "DM Sans", sans-serif; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+.announcement { min-height: 34px; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 7px 16px; background: var(--matcha); color: var(--forest); font-size: 10px; font-weight: 800; letter-spacing: .14em; text-align: center; }
+.announcement span { color: #fff7dc; font-size: 15px; }
+.site-header { height: 82px; padding: 0 6.5%; display: flex; align-items: center; justify-content: space-between; background: var(--cream-light); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; }
+.wordmark { font-size: 29px; font-weight: 800; letter-spacing: -.09em; color: var(--forest); }
+.wordmark-i { font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; margin-right: 2px; }
+.wordmark-dot { color: #d97984; }
+.main-nav { display: flex; gap: clamp(18px, 3vw, 42px); align-items: center; }
+.main-nav a, .header-cta { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.main-nav a { position: relative; padding: 8px 0; }
+.main-nav a::after { content: ""; position: absolute; height: 2px; bottom: 0; left: 0; width: 0; background: var(--pink-strong); transition: width .2s; }
+.main-nav a:hover::after { width: 100%; }
+.header-cta { border: 1.5px solid var(--forest); border-radius: 30px; padding: 11px 18px; background: var(--pink); }
+.header-cta span, .button span, .text-link span, .card-link span { margin-left: 8px; }
+.menu-toggle { display: none; border: 0; background: transparent; color: var(--forest); font-size: 25px; }
+.hero { min-height: 570px; padding: 68px 9% 64px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 6%; overflow: hidden; }
+.eyebrow { margin: 0 0 17px; color: var(--forest-soft); font-size: 10px; font-weight: 800; letter-spacing: .2em; }
+.eyebrow-line { display: inline-block; width: 25px; height: 1px; background: var(--forest); vertical-align: middle; margin-right: 8px; }
+.hero h1, h2 { font-family: "Playfair Display", serif; font-weight: 600; letter-spacing: -.045em; }
+.hero h1 { margin: 0; font-size: clamp(48px, 6.2vw, 82px); line-height: .99; }
+h1 em, h2 em { color: #c87880; font-weight: 600; }
+.hero-description { max-width: 410px; margin: 24px 0 27px; color: #4b6660; font-size: 14px; line-height: 1.8; }
+.button { display: inline-flex; align-items: center; justify-content: center; border-radius: 30px; padding: 14px 21px; font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; transition: transform .2s, box-shadow .2s; }
+.button:hover { transform: translateY(-3px); box-shadow: 0 8px 18px #123f4320; }
+.button-dark { background: var(--forest); color: var(--cream-light); }
+.hero-note { margin-top: 37px; color: #718277; font-family: "Playfair Display", serif; font-size: 13px; font-style: italic; }
+.sparkle { color: #d98a8e; font-size: 19px; margin-right: 8px; }
+.hero-art { min-height: 420px; position: relative; display: flex; align-items: center; justify-content: center; }
+.hero-image { width: min(100%, 440px); height: 405px; overflow: hidden; border-radius: 48% 48% 24px 24px; border: 1px solid var(--forest); background: var(--pink); transform: rotate(2deg); box-shadow: 13px 13px 0 var(--matcha); }
+.hero-image img { width: 100%; height: 100%; object-fit: cover; }
+.hero-sticker { position: absolute; z-index: 2; top: 10px; right: 0; width: 112px; height: 112px; display: grid; place-content: center; text-align: center; border-radius: 50%; background: var(--pink-strong); border: 1px solid var(--forest); color: var(--forest); font-size: 13px; font-weight: 800; line-height: 1.15; transform: rotate(10deg); }
+.hero-sticker span { font-size: 20px; }
+.hero-small-card { position: absolute; bottom: 16px; left: -18px; display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: var(--cream-light); border: 1px solid var(--forest); border-radius: 14px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; box-shadow: 4px 4px 0 var(--pink); }
+.tiny-leaf { font-size: 25px; color: #83a95e; }
+.hero-doodle { position: absolute; color: #d18a8e; font-size: 38px; }
+.doodle-one { left: 2%; top: 14%; }.doodle-two { right: 1%; bottom: 14%; }
+.sayings { padding: 25px 8%; background: var(--forest); color: var(--cream-light); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.sayings p { margin: 0; font-family: "Playfair Display", serif; font-size: clamp(23px, 3vw, 36px); text-align: center; }
+.sayings em { color: var(--matcha); }
+.sayings-side { font-size: 9px; letter-spacing: .18em; font-weight: 700; color: #d6e2c1; }
+.section-wrap { padding-left: 8%; padding-right: 8%; }
+.menu-section { padding-top: 85px; padding-bottom: 65px; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 30px; }
+.section-heading h2, .about-copy h2, .feature-copy h2, .contact-intro h2 { margin: 0; font-size: clamp(36px, 4.2vw, 54px); line-height: 1.08; }
+.text-link { padding-bottom: 8px; border-bottom: 1px solid var(--forest); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+.product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.product-card { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 22px; background: #fffaf0; transform-style: preserve-3d; transition: transform .35s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow .35s; }
+.product-card:hover { transform: translateY(-10px) rotateX(7deg) rotateY(-5deg) scale(1.04); box-shadow: 18px 28px 45px rgba(18, 63, 67, .28); }
+.product-photo { height: 300px; position: relative; overflow: hidden; border-radius: 16px; background: var(--pink); }
+.product-pink .product-photo { background: #edc5c1; }.product-green .product-photo { background: #d6e5b9; }.product-yellow .product-photo { background: #f1df9e; }.product-lilac .product-photo { background: #d6d7bd; }
+.product-photo img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+.product-tag { position: absolute; top: 10px; left: 10px; padding: 6px 8px; background: var(--cream-light); border-radius: 20px; font-size: 8px; font-weight: 800; letter-spacing: .08em; }
+.heart { position: absolute; top: 8px; right: 8px; border: 0; border-radius: 50%; width: 30px; height: 30px; background: #fffaf0dc; color: var(--forest); font-size: 20px; cursor: pointer; }
+.product-info { display: flex; justify-content: space-between; align-items: start; gap: 5px; padding: 13px 3px 8px; }
+.product-info h3 { margin: 0 0 5px; font-size: 13px; }.product-info p { margin: 0; color: #728078; font-size: 10px; }
+.price { white-space: nowrap; font-size: 11px; font-weight: 800; }
+.card-link { display: block; margin: 7px 3px 3px; padding-top: 9px; border-top: 1px solid var(--line); font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.slider-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; color: #62766d; font-size: 10px; font-weight: 700; }
+.slider-controls i { display: inline-block; width: 50px; height: 1px; background: var(--forest); vertical-align: middle; margin: 0 9px; }
+.slider-arrows { display: flex; gap: 8px; }
+.slider-arrows button, .section-arrow { width: 34px; height: 34px; border: 1px solid var(--forest); border-radius: 50%; background: transparent; color: var(--forest); cursor: pointer; }
+.slider-arrows button:hover, .section-arrow:hover { background: var(--forest); color: white; }
+  .menu-track-wrapper { overflow: hidden; position: relative; perspective: 1400px; }
+  .menu-track { display: flex; gap: 24px; transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); will-change: transform; }
+  .menu-track .product-card { flex: 0 0 100%; max-width: 100%; }
+  .menu-track .product-photo { height: 460px; }
+  .menu-track .product-photo img { object-fit: contain; padding: 10px; }
+  .menu-track.dragging { transition: none; cursor: grabbing; }
+  .menu-nav { position: relative; display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 32px; }
+  .menu-nav .section-arrow { position: absolute; top: 50%; transform: translateY(-50%); }
+  .menu-nav .section-arrow.left { left: 0; }
+  .menu-nav .section-arrow.right { right: 0; }
+  .testimonials-section { padding-top: 85px; padding-bottom: 85px; }
+  .testimonials-section .section-heading { margin-bottom: 40px; }
+  .testimonials-track { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 24px; padding: 16px 8px 24px; scrollbar-width: none; -ms-overflow-style: none; }
+  .testimonials-track::-webkit-scrollbar { display: none; }
+  .testimonial-card { flex: 0 0 calc(33.333% - 16px); min-width: 280px; max-width: 380px; scroll-snap-align: start; padding: 32px; background: var(--cream-light); border: 1px solid var(--line); border-radius: var(--radius); transition: transform .25s, box-shadow .25s; }
+  .testimonial-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(18, 63, 67, 0.1); }
+  .testimonial-card .quote { margin: 0 0 20px; font-family: "Playfair Display", serif; font-size: 15px; line-height: 1.7; color: #435d58; }
+  .testimonial-card .reviewer { display: flex; align-items: center; gap: 10px; }
+  .testimonial-card .reviewer strong { font-size: 11px; display: block; }
+  .testimonial-card .reviewer small { margin-top: 3px; color: #60756c; font-size: 9px; display: block; }
+  .testimonial-photo { width: 80px; height: 80px; border-radius: 50%; overflow: hidden; margin: 0 auto 16px; border: 2px solid var(--matcha); }
+  .testimonial-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .testimonials-nav { position: relative; display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 32px; }
+  .testimonials-nav .section-arrow { position: absolute; top: 50%; transform: translateY(-50%); }
+  .testimonials-nav .section-arrow.left { left: 0; }
+  .testimonials-nav .section-arrow.right { right: 0; }
+  .testimonial-dots { display: flex; gap: 8px; }
+  .testimonial-dots button { width: 10px; height: 10px; border: 0; border-radius: 50%; background: var(--line); cursor: pointer; transition: background .2s, transform .2s; }
+  .testimonial-dots button.active { background: var(--forest); transform: scale(1.2); }
+  .testimonial-dots button:hover:not(.active) { background: var(--forest-soft); }
+  .feature-panel { margin: 20px 8% 85px; display: grid; grid-template-columns: 1fr 1fr; min-height: 390px; background: var(--pink); border: 1px solid var(--forest); border-radius: 24px; overflow: hidden; }
+.feature-photo { position: relative; min-height: 390px; }
+.feature-photo img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; }
+.photo-caption { position: absolute; bottom: 18px; left: 18px; padding: 9px 12px; background: var(--cream-light); border-radius: 20px; font-size: 9px; font-weight: 800; letter-spacing: .1em; }
+.feature-copy { padding: 48px clamp(25px, 5vw, 65px); display: flex; flex-direction: column; justify-content: center; }
+.feature-copy h2 { font-size: clamp(37px, 4vw, 51px); }
+.quote { margin: 22px 0; max-width: 390px; color: #435d58; font-family: "Playfair Display", serif; font-size: 15px; line-height: 1.7; }
+.reviewer { display: flex; align-items: center; gap: 10px; }
+.reviewer-mark { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--forest); border-radius: 50%; font-size: 19px; }
+.reviewer strong, .reviewer small { display: block; }.reviewer strong { font-size: 11px; }.reviewer small { margin-top: 3px; color: #60756c; font-size: 9px; }
+.feature-copy .slider-controls { margin-top: 28px; }
+.about-panel { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 8%; padding-top: 0; padding-bottom: 90px; }
+.about-copy { padding: 35px 0; }
+.about-copy > p:not(.eyebrow) { max-width: 460px; margin: 22px 0 27px; color: #536b62; font-size: 13px; line-height: 1.9; }
+.button-outline { border: 1px solid var(--forest); background: transparent; }
+.about-photo { position: relative; height: 360px; border-radius: 20px; overflow: visible; background: var(--matcha); }
+.about-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; border: 1px solid var(--forest); }
+.about-stamp { position: absolute; right: -24px; top: -22px; width: 105px; height: 105px; display: grid; place-content: center; border-radius: 50%; background: var(--yellow); border: 1px solid var(--forest); text-align: center; font-size: 12px; line-height: 1.1; font-weight: 800; transform: rotate(9deg); }
+.about-stamp span { font-size: 17px; }
+.section-arrow { position: absolute; top: 50%; }.section-arrow.left { left: 1.5%; }.section-arrow.right { right: 1.5%; }
+.contact-band { position: relative; padding: 55px 9%; display: grid; grid-template-columns: 1.1fr 1fr auto; align-items: center; gap: 35px; background: var(--matcha); overflow: hidden; }
+.contact-intro h2 { font-size: 48px; }.contact-intro h2 em { color: #b75e6d; }.contact-intro > p:last-child { max-width: 300px; color: #4c6658; font-size: 12px; line-height: 1.7; }
+.contact-details { display: flex; flex-direction: column; align-items: start; gap: 10px; }.contact-label { margin-bottom: 3px; font-size: 9px; font-weight: 800; letter-spacing: .15em; }.contact-details a { font-size: 12px; font-weight: 700; border-bottom: 1px solid #78936a; padding-bottom: 3px; }.second-label { margin-top: 12px; }.contact-details p { margin: 0; font-size: 11px; }
+.contact-bubble { width: 120px; height: 120px; display: grid; place-content: center; border: 1px solid var(--forest); border-radius: 50%; background: var(--pink); text-align: center; font-size: 13px; font-weight: 800; line-height: 1.1; transform: rotate(8deg); }.contact-bubble span { font-size: 19px; }
+.site-footer { padding: 35px 8% 25px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px; background: var(--cream-light); }
+  .footer-wordmark { font-size: 25px; }.site-footer > p { margin: 0; color: #78877b; font-family: "Playfair Display", serif; font-size: 13px; font-style: italic; }.footer-links { display: flex; gap: 17px; }.footer-links a, .site-footer small { color: #66786e; font-size: 9px; font-weight: 700; }.site-footer small { grid-column: 1 / -1; padding-top: 16px; border-top: 1px solid var(--line); }
+
+  /* Lightbox */
+  .lightbox { position: fixed; inset: 0; background: rgba(18, 63, 67, 0.95); z-index: 100; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; padding: 20px; }
+  .lightbox.open { opacity: 1; visibility: visible; }
+  .lightbox-close { position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; border: 1px solid var(--cream); border-radius: 50%; background: transparent; color: var(--cream); font-size: 28px; cursor: pointer; display: grid; place-items: center; transition: background .2s, color .2s; }
+  .lightbox-close:hover { background: var(--cream); color: var(--forest); }
+  .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 1px solid var(--cream); border-radius: 50%; background: transparent; color: var(--cream); font-size: 24px; cursor: pointer; display: grid; place-items: center; transition: background .2s, color .2s; }
+  .lightbox-nav:hover { background: var(--cream); color: var(--forest); }
+  .lightbox-prev { left: 20px; }
+  .lightbox-next { right: 20px; }
+  .lightbox-content { text-align: center; max-width: 90vw; max-height: 80vh; }
+  .lightbox-content img { max-width: 100%; max-height: 70vh; object-fit: contain; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+  .lightbox-info { margin-top: 20px; color: var(--cream-light); }
+  .lightbox-info h3 { font-family: "Playfair Display", serif; font-size: 28px; margin: 0 0 8px; }
+  .lightbox-info p { font-size: 14px; line-height: 1.6; opacity: 0.9; max-width: 400px; margin: 0 auto; }
+
+  @media (max-width: 600px) {
+    .lightbox-nav { width: 36px; height: 36px; font-size: 20px; }
+    .lightbox-prev { left: 10px; }
+    .lightbox-next { right: 10px; }
+    .lightbox-close { top: 10px; right: 10px; width: 36px; height: 36px; font-size: 24px; }
+    .lightbox-info h3 { font-size: 22px; }
+  }
+
+@media (max-width: 850px) {
+  .site-header { padding: 0 5%; }.main-nav { gap: 15px; }.main-nav a { font-size: 9px; }.header-cta { padding: 9px 12px; font-size: 9px; }
+  .hero { padding-left: 7%; padding-right: 7%; gap: 3%; }.hero-image { height: 340px; }.hero-art { min-height: 360px; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }.product-photo { height: 250px; }
+  .feature-panel { margin-left: 5%; margin-right: 5%; }.contact-band { padding-left: 6%; padding-right: 6%; }
+  .testimonial-card { flex: 0 0 calc(50% - 12px); min-width: 260px; }
+  .menu-track { gap: 16px; }
+  .product-card { min-width: calc(50% - 8px); }
+}
+@media (max-width: 600px) {
+  .announcement { font-size: 8px; }.site-header { height: 70px; }.wordmark { font-size: 26px; }.menu-toggle { display: block; order: 3; }.header-cta { margin-left: auto; margin-right: 15px; }
+  .main-nav { display: none; position: absolute; top: 69px; left: 0; right: 0; padding: 18px 6%; background: var(--cream-light); border-bottom: 1px solid var(--line); flex-direction: column; align-items: start; gap: 13px; }.main-nav.is-open { display: flex; }.main-nav a { font-size: 11px; }
+  .hero { grid-template-columns: 1fr; padding: 55px 7% 50px; }.hero h1 { font-size: 59px; }.hero-art { min-height: 330px; margin-top: 10px; }.hero-image { width: 82%; height: 310px; }.hero-sticker { right: 2%; top: 0; width: 90px; height: 90px; font-size: 11px; }.hero-small-card { left: 0; bottom: 4px; }
+  .sayings { padding: 22px 5%; }.sayings-side { display: none; }.sayings p { width: 100%; }
+  .section-wrap { padding-left: 6%; padding-right: 6%; }.menu-section { padding-top: 60px; }.section-heading { align-items: start; flex-direction: column; gap: 17px; }.section-heading h2, .about-copy h2 { font-size: 42px; }.product-grid { gap: 10px; }.product-card { padding: 7px; }.product-photo { height: 180px; }.product-info { flex-direction: column; }.product-info h3 { font-size: 12px; }.product-info p { font-size: 9px; }
+  .feature-panel { grid-template-columns: 1fr; margin: 10px 5% 65px; }.feature-photo { min-height: 250px; }.feature-copy { padding: 35px 27px; }
+  .about-panel { grid-template-columns: 1fr; gap: 15px; padding-bottom: 75px; }.about-photo { height: 280px; margin-right: 12px; }.section-arrow { top: auto; bottom: 20px; }.section-arrow.left { left: 6%; }.section-arrow.right { right: 6%; }
+  .contact-band { grid-template-columns: 1fr 1fr; padding: 40px 7%; gap: 25px 15px; }.contact-bubble { width: 90px; height: 90px; grid-column: 2; grid-row: 1; justify-self: end; font-size: 10px; }.contact-details { grid-column: 1 / -1; }
+  .site-footer { grid-template-columns: 1fr auto; }.site-footer > p { grid-column: 1 / -1; grid-row: 2; }.footer-links { grid-column: 1 / -1; flex-wrap: wrap; }.site-footer small { grid-row: 4; }
+  .testimonial-card { flex: 0 0 100%; min-width: 0; padding: 24px; }
+  .testimonials-track { padding: 12px 4px 20px; gap: 16px; }
+  .menu-track { gap: 12px; }
+  .product-card { min-width: 100%; }
+}
+  </style>
+</head>
+<body>
+  <div class="announcement">A LITTLE MATCHA, A LOT OF HAPPINESS <span>✳</span> MADE FRESH FOR YOU</div>
+
+  <header class="site-header">
+    <a class="wordmark" href="#home" aria-label="iMatcha home"><span class="wordmark-i">i</span> Matcha<span class="wordmark-dot">.</span></a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#menu">Menu</a>
+      <a href="#contacts">Contacts</a>
+      <a href="#about">About us</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR DAILY MATCHA MOMENT</p>
+        <h1>Your taste your<br>matcha <em>you match.</em></h1>
+        <p class="hero-description">A little green goodness for your everyday. Sip, savor, and find your happy place with iMatcha.</p>
+        <a class="button button-dark" href="#menu">Explore our menu</a>
+        <div class="hero-note"><span class="sparkle">✳</span> packed with love, served with joy</div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-sticker">MATCHA<br>YOUR<br>MOOD! <span>♡</span></div>
+        <div class="hero-image">
+          <img src="VV1.png" alt="Matcha hero" />
+        </div>
+        <div class="hero-small-card"><span class="tiny-leaf">✳</span><span>made for<br>matcha lovers</span></div>
+        <span class="hero-doodle doodle-one">✳</span>
+        <span class="hero-doodle doodle-two">♡</span>
+      </div>
+    </section>
+
+    <section class="sayings" aria-label="Our saying">
+      <span class="sayings-side">A LITTLE PAUSE</span>
+      <p>Find your <em>green</em> moment.</p>
+      <span class="sayings-side">A LITTLE JOY</span>
+    </section>
+
+    <section class="menu-section section-wrap" id="menu">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE GOOD STUFF</p>
+          <h2>A menu to <em>fall for.</em></h2>
+        </div>
+      </div>
+      <div class="menu-track-wrapper">
+        <div class="menu-track" id="menuTrack">
+          <article class="product-card product-pink">
+            <div class="product-photo"><img src="ip1.jpg" alt="Classic Matcha" data-fullsrc="ip1.jpg" /><span class="product-tag">BEST SELLER</span><button class="heart" aria-label="Save Classic Matcha">♡</button></div>
+            <div class="product-info"><div><h3>Classic Matcha</h3><p>A delightful blend of premium Uji matcha. Rich, Vibrant, and natural.</p></div><span class="price">₱989</span></div>
+            <a class="card-link description-link" href="#" data-fullsrc="ip1.jpg" data-title="Classic Matcha" data-desc="A delightful blend of premium Uji matcha. Rich, Vibrant, and natural.">Description <span>↗</span></a>
+          </article>
+          <article class="product-card product-green">
+            <div class="product-photo"><img src="ip2.jpg" alt="Almond Matcha" data-fullsrc="ip2.jpg" /><button class="heart" aria-label="Save Almond Matcha">♡</button></div>
+            <div class="product-info"><div><h3>Almond Matcha</h3><p>A delightful blend of premium Uji matcha and nutty, toasted almond. Rich, Vibrant, and natural.</p></div><span class="price">₱689</span></div>
+            <a class="card-link description-link" href="#" data-fullsrc="ip2.jpg" data-title="Almond Matcha" data-desc="A delightful blend of premium Uji matcha and nutty, toasted almond. Rich, Vibrant, and natural.">Description <span>↗</span></a>
+          </article>
+          <article class="product-card product-lilac">
+            <div class="product-photo"><img src="ip3.jpg" alt="Chocolate Matcha" data-fullsrc="ip3.jpg" /><button class="heart" aria-label="Save Chocolate Matcha">♡</button></div>
+            <div class="product-info"><div><h3>Chocolate Matcha</h3><p>A delightful blend of premium Uji matcha and rich, velvety chocolate. Rich, Vibrant, and natural.</p></div><span class="price">₱689</span></div>
+            <a class="card-link description-link" href="#" data-fullsrc="ip3.jpg" data-title="Chocolate Matcha" data-desc="A delightful blend of premium Uji matcha and rich, velvety chocolate. Rich, Vibrant, and natural.">Description <span>↗</span></a>
+          </article>
+          <article class="product-card product-yellow">
+            <div class="product-photo"><img src="ip4.jpg" alt="Vanilla Matcha" data-fullsrc="ip4.jpg" /><button class="heart" aria-label="Save Vanilla Matcha">♡</button></div>
+            <div class="product-info"><div><h3>Vanilla Matcha</h3><p>A delightful blend of premium Uji matcha and warm, aromatic vanilla. Rich, Vibrant, and natural.</p></div><span class="price">₱889</span></div>
+            <a class="card-link description-link" href="#" data-fullsrc="ip4.jpg" data-title="Vanilla Matcha" data-desc="A delightful blend of premium Uji matcha and warm, aromatic vanilla. Rich, Vibrant, and natural.">Description <span>↗</span></a>
+          </article>
+          <article class="product-card product-green">
+            <div class="product-photo"><img src="ip5.jpg" alt="Banana Matcha" data-fullsrc="ip5.jpg" /><span class="product-tag">NEW</span><button class="heart" aria-label="Save Banana Matcha">♡</button></div>
+            <div class="product-info"><div><h3>Banana Matcha</h3><p>A delightful blend of premium Uji matcha and sweet, creamy bananas. Rich, Vibrant, and natural.</p></div><span class="price">₱689</span></div>
+            <a class="card-link description-link" href="#" data-fullsrc="ip5.jpg" data-title="Banana Matcha" data-desc="A delightful blend of premium Uji matcha and sweet, creamy bananas. Rich, Vibrant, and natural.">Description <span>↗</span></a>
+          </article>
+          <article class="product-card product-pink">
+            <div class="product-photo"><img src="ip6.jpg" alt="Strawberry Matcha" data-fullsrc="ip6.jpg" /><button class="heart" aria-label="Save Strawberry Matcha">♡</button></div>
+            <div class="product-info"><div><h3>Strawberry Matcha</h3><p>A delightful blend of premium Uji matcha and sweet, sun-ripened strawberries. Rich, Vibrant, and natural.</p></div><span class="price">₱889</span></div>
+            <a class="card-link description-link" href="#" data-fullsrc="ip6.jpg" data-title="Strawberry Matcha" data-desc="A delightful blend of premium Uji matcha and sweet, sun-ripened strawberries. Rich, Vibrant, and natural.">Description <span>↗</span></a>
+          </article>
+        </div>
+      </div>
+      <div class="menu-nav">
+        <button class="section-arrow left" id="menuPrev" aria-label="Previous products">←</button>
+        <button class="section-arrow right" id="menuNext" aria-label="Next products">→</button>
+      </div>
+    </section>
+
+    <section class="testimonials-section section-wrap" id="testimonials">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">A NOTE FROM OUR COMMUNITY</p>
+          <h2>“A little cup of<br><em>happy.</em>”</h2>
+        </div>
+      </div>
+      <div class="testimonials-track" id="testimonialsTrack">
+        <article class="testimonial-card">
+          <div class="testimonial-photo"><img src="tm1.jpg" alt="Sarah M." /></div>
+          <p class="quote">“The matcha is so smooth, and every sip feels like a little treat. iMatcha has become my favorite stop whenever I need a happy break!”</p>
+          <div class="reviewer"><span class="reviewer-mark">♡</span><span><strong>Sarah M.</strong><small>Regular customer</small></span></div>
+        </article>
+        <article class="testimonial-card">
+          <div class="testimonial-photo"><img src="tm2.jpg" alt="James K." /></div>
+          <p class="quote">“Best iced matcha latte in town! The balance of sweetness and earthy matcha is perfect. I come here every morning before work.”</p>
+          <div class="reviewer"><span class="reviewer-mark">♡</span><span><strong>James K.</strong><small>Daily visitor</small></span></div>
+        </article>
+        <article class="testimonial-card">
+          <div class="testimonial-photo"><img src="tm3.jpg" alt="Emily R." /></div>
+          <p class="quote">“Their strawberry matcha is a dream! Beautiful presentation and tastes amazing. The pastries are also a must-try.”</p>
+          <div class="reviewer"><span class="reviewer-mark">♡</span><span><strong>Emily R.</strong><small>Matcha enthusiast</small></span></div>
+        </article>
+        <article class="testimonial-card">
+          <div class="testimonial-photo"><img src="tm4.jpg" alt="Michael T." /></div>
+          <p class="quote">“Cozy atmosphere, friendly staff, and the matcha treats are incredible. My go-to spot for catching up with friends.”</p>
+          <div class="reviewer"><span class="reviewer-mark">♡</span><span><strong>Michael T.</strong><small>Weekend regular</small></span></div>
+        </article>
+        <article class="testimonial-card">
+          <div class="testimonial-photo"><img src="tm5.jpg" alt="Lisa P." /></div>
+          <p class="quote">“Finally found a place that gets matcha right! Not too sweet, not too bitter. The pastries complement the drinks perfectly.”</p>
+          <div class="reviewer"><span class="reviewer-mark">♡</span><span><strong>Lisa P.</strong><small>First-time visitor</small></span></div>
+        </article>
+      </div>
+      <div class="testimonials-nav">
+        <button class="section-arrow left" id="testimonialPrev" aria-label="Previous testimonial">←</button>
+        <button class="section-arrow right" id="testimonialNext" aria-label="Next testimonial">→</button>
+      </div>
+    </section>
+
+    <section class="about-panel section-wrap" id="about">
+      <div class="about-copy">
+        <p class="eyebrow">ABOUT US DESCRIPTION</p>
+        <h2>Welcome to <span style="color: var(--pink-strong);">iMatcha</span></h2>
+        <p>At iMatcha, we bring a little twist to the traditional matcha experience through our uniquely flavored matcha powders. From classic to exciting flavors like vanilla, chocolate, strawberry, and more, we make every blend worth discovering.</p>
+<p>Our mission is to make matcha more enjoyable, accessible, and exciting for everyone. With iMatcha, there's always a new flavor to love and a new experience to savor.</p>
+        <a class="button button-outline" href="#contacts">Get to know us <span>↗</span></a>
+      </div>
+        <div class="about-photo">
+          <div class="about-stamp">GOOD<br>VIBES<br>ONLY <span>✳</span></div>
+          <img src="734.jpeg" alt="Cozy cafe setting" />
+      </div>
+    </section>
+
+    <section class="contact-band" id="contacts">
+      <div class="contact-intro"><p class="eyebrow">LET'S KEEP IN TOUCH</p><h2>Say <em>hello!</em></h2><p>Questions, cravings, or just want to say hi? We'd love to hear from you.</p></div>
+      <div class="contact-details"><span class="contact-label">FIND US HERE</span><a href="tel:09000000000">Contact 09000000000 ↗</a><a href="mailto:imatcha@example.com">imatcha@example.com ↗</a><a href="#home">@imatcha on social media ↗</a><span class="contact-label second-label">COME BY FOR A SIP</span><p>Visit us at: <strong>Davao City Ecoland</strong></p></div>
+      <div class="contact-bubble">LET'S<br>GET<br> MATCHA'D <span>♡</span></div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Product image full view">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close full view">×</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image">←</button>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image">→</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-info">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <a class="wordmark footer-wordmark" href="#home"><span class="wordmark-i">i</span> Matcha<span class="wordmark-dot">.</span></a>
+    <p>Little moments, matcha-made.</p>
+    <div class="footer-links"><a href="#menu">Menu</a><a href="#about">About</a><a href="#testimonials">Testimonials</a><a href="#contacts">Contacts</a></div>
+    <small>© 2026 iMatcha. Made with ♡</small>
+  </footer>
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.main-nav');
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+
+    // Testimonials carousel
+    const track = document.getElementById('testimonialsTrack');
+    const prevBtn = document.getElementById('testimonialPrev');
+    const nextBtn = document.getElementById('testimonialNext');
+    const cards = track.querySelectorAll('.testimonial-card');
+    let currentIndex = 0;
+
+    function goToSlide(index) {
+      currentIndex = Math.max(0, Math.min(index, cards.length - 1));
+      const cardWidth = cards[0].offsetWidth + 24; // card width + gap
+      track.scrollTo({ left: cardWidth * currentIndex, behavior: 'smooth' });
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+    // Update index on scroll (for drag/swipe)
+    track.addEventListener('scroll', () => {
+      const cardWidth = cards[0].offsetWidth + 24;
+      const newIndex = Math.round(track.scrollLeft / cardWidth);
+      if (newIndex !== currentIndex) {
+        currentIndex = newIndex;
+      }
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') goToSlide(currentIndex - 1);
+      if (e.key === 'ArrowRight') goToSlide(currentIndex + 1);
+    });
+
+    // Menu carousel (infinite loop)
+    const menuTrack = document.getElementById('menuTrack');
+    const menuPrev = document.getElementById('menuPrev');
+    const menuNext = document.getElementById('menuNext');
+    const menuCards = menuTrack.querySelectorAll('.product-card');
+    let menuIndex = 0;
+    let menuCardWidth = 0;
+    let isAnimating = false;
+
+    // Clone first and last cards for infinite loop
+    const firstClone = menuCards[0].cloneNode(true);
+    const lastClone = menuCards[menuCards.length - 1].cloneNode(true);
+    firstClone.setAttribute('aria-hidden', 'true');
+    lastClone.setAttribute('aria-hidden', 'true');
+    menuTrack.appendChild(firstClone);
+    menuTrack.insertBefore(lastClone, menuCards[0]);
+
+    function getMenuCardWidth() {
+      const card = menuTrack.querySelector('.product-card');
+      const style = getComputedStyle(menuTrack);
+      const gap = parseInt(style.gap) || 24;
+      return card.offsetWidth + gap;
+    }
+
+    function goToMenuSlide(index, animate = true) {
+      if (isAnimating) return;
+      menuCardWidth = getMenuCardWidth();
+      
+      // Handle infinite loop
+      if (index >= menuCards.length) {
+        // Going forward past last item - jump to first clone (which is at position menuCards.length)
+        menuIndex = 0;
+        if (animate) {
+          isAnimating = true;
+          menuTrack.style.transition = 'transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+          menuTrack.style.transform = `translateX(-${menuCardWidth * (menuCards.length + 1)}px)`;
+          setTimeout(() => {
+            menuTrack.style.transition = 'none';
+            menuTrack.style.transform = `translateX(-${menuCardWidth}px)`;
+            isAnimating = false;
+          }, 500);
+        } else {
+          menuTrack.style.transform = `translateX(-${menuCardWidth}px)`;
+        }
+      } else if (index < 0) {
+        // Going backward past first item - jump to last clone (which is at position 0)
+        menuIndex = menuCards.length - 1;
+        if (animate) {
+          isAnimating = true;
+          menuTrack.style.transition = 'transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+          menuTrack.style.transform = 'translateX(0)';
+          setTimeout(() => {
+            menuTrack.style.transition = 'none';
+            menuTrack.style.transform = `translateX(-${menuCardWidth * menuCards.length}px)`;
+            isAnimating = false;
+          }, 500);
+        } else {
+          menuTrack.style.transform = `translateX(-${menuCardWidth * menuCards.length}px)`;
+        }
+      } else {
+        menuIndex = index;
+        menuTrack.style.transition = animate ? 'transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)' : 'none';
+        menuTrack.style.transform = `translateX(-${menuCardWidth * (index + 1)}px)`;
+      }
+    }
+
+    // Initialize position (show first real card)
+    menuTrack.style.transform = `translateX(-${getMenuCardWidth()}px)`;
+
+    if (menuPrev) menuPrev.addEventListener('click', () => goToMenuSlide(menuIndex - 1));
+    if (menuNext) menuNext.addEventListener('click', () => goToMenuSlide(menuIndex + 1));
+
+    // Touch/drag support for menu
+    let menuStartX = 0;
+    let menuStartScroll = 0;
+    let isMenuDragging = false;
+
+    menuTrack.addEventListener('mousedown', (e) => {
+      isMenuDragging = true;
+      menuStartX = e.clientX;
+      menuStartScroll = parseFloat(menuTrack.style.transform.replace('translateX(', '').replace('px)', '')) || -getMenuCardWidth();
+      menuTrack.classList.add('dragging');
+      menuTrack.style.transition = 'none';
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isMenuDragging) return;
+      const delta = e.clientX - menuStartX;
+      menuTrack.style.transform = `translateX(${menuStartScroll + delta}px)`;
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!isMenuDragging) return;
+      isMenuDragging = false;
+      menuTrack.classList.remove('dragging');
+      const currentTranslate = parseFloat(menuTrack.style.transform.replace('translateX(', '').replace('px)', '')) || 0;
+      menuCardWidth = getMenuCardWidth();
+      const snappedIndex = Math.round((-currentTranslate / menuCardWidth) - 1);
+      goToMenuSlide(snappedIndex);
+    });
+
+    menuTrack.addEventListener('touchstart', (e) => {
+      isMenuDragging = true;
+      menuStartX = e.touches[0].clientX;
+      menuStartScroll = parseFloat(menuTrack.style.transform.replace('translateX(', '').replace('px)', '')) || -getMenuCardWidth();
+      menuTrack.classList.add('dragging');
+      menuTrack.style.transition = 'none';
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (!isMenuDragging) return;
+      const delta = e.touches[0].clientX - menuStartX;
+      menuTrack.style.transform = `translateX(${menuStartScroll + delta}px)`;
+    }, { passive: true });
+
+    window.addEventListener('touchend', () => {
+      if (!isMenuDragging) return;
+      isMenuDragging = false;
+      menuTrack.classList.remove('dragging');
+      const currentTranslate = parseFloat(menuTrack.style.transform.replace('translateX(', '').replace('px)', '')) || 0;
+      menuCardWidth = getMenuCardWidth();
+      const snappedIndex = Math.round((-currentTranslate / menuCardWidth) - 1);
+      goToMenuSlide(snappedIndex);
+    });
+
+    // Handle resize
+    window.addEventListener('resize', () => {
+      menuCardWidth = getMenuCardWidth();
+      if (!isAnimating && !isMenuDragging) {
+        menuTrack.style.transition = 'none';
+        menuTrack.style.transform = `translateX(-${menuCardWidth * (menuIndex + 1)}px)`;
+      }
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxDesc = document.getElementById('lightboxDesc');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const lightboxPrev = document.getElementById('lightboxPrev');
+    const lightboxNext = document.getElementById('lightboxNext');
+    const descriptionLinks = document.querySelectorAll('.description-link');
+    const productImages = document.querySelectorAll('.product-photo img[data-fullsrc]');
+    let lightboxItems = [];
+    let lightboxCurrent = 0;
+
+    // Collect all lightbox items (description links + product images)
+    descriptionLinks.forEach((link, i) => {
+      lightboxItems.push({
+        src: link.dataset.fullsrc,
+        title: link.dataset.title,
+        desc: link.dataset.desc
+      });
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        openLightbox(i);
+      });
+    });
+
+    productImages.forEach((img, i) => {
+      img.style.cursor = 'zoom-in';
+      img.addEventListener('click', () => openLightbox(i));
+    });
+
+    function openLightbox(index) {
+      lightboxCurrent = index;
+      updateLightbox();
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function updateLightbox() {
+      const item = lightboxItems[lightboxCurrent];
+      if (item) {
+        lightboxImg.src = item.src;
+        lightboxImg.alt = item.title;
+        lightboxTitle.textContent = item.title;
+        lightboxDesc.textContent = item.desc;
+      }
+    }
+
+    function navigateLightbox(dir) {
+      lightboxCurrent = (lightboxCurrent + dir + lightboxItems.length) % lightboxItems.length;
+      updateLightbox();
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxPrev.addEventListener('click', () => navigateLightbox(-1));
+    lightboxNext.addEventListener('click', () => navigateLightbox(1));
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') navigateLightbox(-1);
+      if (e.key === 'ArrowRight') navigateLightbox(1);
+    });
+  </script>
+</body>
+</html>
